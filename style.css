@@ -1,0 +1,582 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/*index body*/
+.index {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: "UnifrakturMaguntia", cursive;
+    background-color: rgb(51, 39, 34);
+    background: radial-gradient(circle, #3f2d26, #2c1f1a);
+}
+/* M body */
+.character{
+    justify-content: center;
+    align-items: center;
+
+    font-family: "UnifrakturMaguntia", cursive;
+    background-color: rgb(217, 0, 0);
+    background: radial-gradient(circle, #c20000, #180000);
+    max-height: 100vh;
+}
+.unifrakturmaguntia-regular {
+    font-family: "UnifrakturMaguntia", cursive;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+h1 {
+    color: black; 
+    font-size: 50px;
+    -webkit-initial-letter: 3;
+    initial-letter: 3;
+    
+    
+}
+
+/* Book */
+.book {
+    position: relative;
+    width: 400px;
+    height: 500px;
+    transition: transform 0.5s; /*book moving side to side*/
+    
+}
+
+.paper {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    perspective: 1500px;
+
+}
+
+.front,
+.back {
+    background-color: white;
+    background: linear-gradient(135deg, #ffffff, #ffdebb);
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+
+    transform-origin: left;
+    transition: transform 1s; /*page flips*/
+    box-shadow: 3px 3px 10px 3px #221814;
+}
+
+.front {
+    z-index: 1;
+    backface-visibility: hidden;
+    border-left: 3px solid rgb(159, 154, 141);
+}
+
+/*grids*/
+
+.front-grid-parent{
+    margin: 30px;
+    display: grid;
+    grid-template-columns: 1fr 4fr;
+    grid-template-rows: 1fr 1 fr;
+    background: linear-gradient(rgb(255, 182, 12),rgb(255, 232, 178), rgb(191, 113, 5)); 
+    font-size: 50px;
+    padding-left: 35px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    margin-bottom: 150px;
+    
+}
+
+.Unifraktur {
+    grid-column: 1;
+    grid-row: 1;
+    text-align: center;
+    
+}
+.Maguntia {
+    grid-row: 2;
+    grid-column: 1 / span 2;
+    text-align: center;
+    
+}
+
+.OnceTime-grid-parent {
+    display: grid;
+    grid-template-columns: 1fr 4fr;
+    grid-template-rows: 40px 40px 40px;
+    grid-gap: 0;
+    
+}
+.o {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 70px;
+    color: rgb(255, 157, 21);  
+}
+
+
+
+.letter{
+    height: 60px;
+    width: 60px;
+    background-color: rgb(154, 0, 0);
+    text-align: center;
+    margin-right: 2px;
+    margin-bottom: 2px;
+}
+
+.nce {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 35px;
+    align-self: start;
+    padding-top: 7px;
+}
+
+.upon {
+    grid-column: 2 / span 2;
+    grid-row: 2 /span 2;
+    font-size: 35px;
+}
+
+.a{
+    grid-column: 1;
+    grid-row: 2 / span 2;
+    font-size: 45px;
+    padding-top: 20px;
+    padding-right: 5px;
+    text-align: right;
+}
+
+.time{
+    grid-column: 2;
+    grid-row: 3;
+    font-size: 35px;
+    align-self: end;
+    padding-bottom: 7px;
+}
+
+.hab-p1-grid-parent{
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    grid-template-rows: 1fr 3fr;
+    margin: 15px;
+}
+
+.OnceTime {
+    grid-column: 1 ;
+    grid-row: 1;
+}
+
+.para1{
+    grid-column: 1;
+    grid-row: 2;
+    width: 178px;
+    font-size: 19px;
+    
+}
+
+.para2{
+    grid-column: 2;
+    grid-row: 2;
+    width: 178px;
+    font-size: 19px;
+    padding-left: 15px;
+    margin-right: 15px;
+}
+
+.topfoot{
+    grid-column: 2;
+    grid-row: 1;
+    background-color: rgb(154, 0, 0);
+}
+
+.descr-grid-parent{
+    display: grid;
+    grid-template-columns:  2fr 2fr;
+    grid-template-rows: 1fr 3fr 1fr 20px;
+    grid-gap: 5px;
+    margin-left: 15px;
+    margin-right: 20px;
+}
+
+.letterU{
+    height: 80px;
+    width: 80px;
+    background-color: rgb(154, 0, 0);
+    text-align: center;
+    margin-right: 2px;
+    margin-bottom: 2px;
+    
+    
+}
+.U{
+    grid-column: 1;
+    grid-row: 1;
+    
+    font-size: 100px;
+    color: rgb(255, 157, 21);  
+}
+
+.paraTitle{
+    color: rgb(154, 0, 0);
+    font-size: 35px;
+    grid-row: 1;
+    grid-column: 1 / span 2;
+    text-align: left;
+    align-self: end;
+    padding-left: 85px
+}
+
+.paraTitleB{
+    color: rgb(154, 0, 0);
+    font-size: 35px;
+    grid-row: 1;
+    grid-column: 1 / span 2;
+    margin-left: 15px;
+    align-self: flex-end;
+    text-align: left;
+}
+
+.paradescA{
+    grid-column: 1 ;
+    grid-row: 2;
+    text-align: left;
+    padding-right: 5px;
+    font-size: 19px;
+}
+.paradescB{
+    grid-column: 2;
+    grid-row: 2;
+    text-align: left;
+    padding-left: 5px;
+    font-size: 19px;
+}
+
+.foot{
+    background-color: rgb(154, 0, 0);
+    grid-column: 1 / span 2;
+    color: transparent;
+}
+
+/*charcter*/
+.character-grid-parent{
+    display: flex;
+    display: grid;
+    place-items: center;
+    grid-template-columns: 30px 1fr 30px;
+    grid-template-rows: 1fr 1fr 1fr 30px;
+    grid-gap: 0;
+    align-items: center;
+    
+}
+
+.main{
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    height: 130px;
+    width: 130px;
+    font-size: 90px;
+    color: rgb(49, 0, 0);  
+    text-align: center;
+    align-items: center;
+    background: radial-gradient(circle, #c20000, #6b0000);
+}
+
+.fullview{
+    grid-column: 2 ;
+    grid-row: 4;
+    
+    font-size: 18px;
+    align-self: start;
+    text-align: center;
+    margin-top: 130px;
+}
+
+.manticore{
+    grid-column: 2;
+    grid-row: 1;
+    position: absolute;
+    font-size: 18px;
+    align-self: end;
+    text-align: center;
+    padding-bottom: 80px;
+    
+}
+
+.mandrake{
+    grid-column: 1;
+    grid-row: 2;
+    position: absolute;
+    font-size: 18px;
+    text-align: right;
+    align-self: center;
+    padding-right: 150px;
+}   
+.Man{
+    transform: rotate(-90deg);
+    
+}
+.minotaur{
+    grid-column: 3;
+    grid-row: 2;
+    position: absolute;
+    font-size: 18px;
+    text-align: left;
+    padding-left: 150px;
+    
+}
+.Min{
+    transform: rotate(90deg);
+    align-self: end;
+}
+
+.mermaid{
+    grid-column: 2;
+    grid-row: 3;
+    position: absolute;
+    font-size: 18px;
+    text-align: center;
+    padding-top: 150px;
+}
+.Mer{
+    transform: rotate(180deg);
+}
+
+.full{
+    grid-column: 2 ;
+    grid-row: 4;
+    font-size: 20px;
+    place-self: center;
+    align-self: end;
+    
+}
+
+
+
+/* charcter page */
+.characterPAGE-grid-parent{
+    display: flex;
+    display: grid;
+    place-items: center;
+    height: 100vh;
+    grid-template-columns: 20vh 40px 1fr 40px 20vh;
+    grid-template-rows: 20vh 1fr 1fr 1fr 20vh;
+    grid-gap: 0;
+    
+}
+.mainPAGE{
+    grid-column: 3;
+    grid-row: 3;
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 300px;
+    width: 300px;
+
+    font-size: 200px;
+    color: rgb(190, 0, 0); 
+    text-align: center;
+    background-color: #180000;
+}
+
+
+.mainPAGE:hover{
+    background-color: #0059ff;;
+}
+
+.mandrakePAGE{
+    grid-column: 2;
+    grid-row: 3;
+    position: absolute;
+    font-size: 40px;
+    padding-right: 330px;
+}
+.ManPAGE{
+    transform: rotate(-90deg);
+}
+
+.manticorePAGE{
+    grid-column: 3;
+    grid-row: 2;
+    position: absolute;
+    font-size: 40px;
+    padding-bottom: 330px;
+}
+.mermaidPAGE{
+    grid-column: 3;
+    grid-row: 4;
+    position: absolute;
+    font-size: 40px;
+    padding-top: 330px;
+    
+}
+.MerPAGE{
+    transform: rotate(180deg);
+    
+}
+.minotaurPAGE{
+    grid-column: 4;
+    grid-row: 3;
+    position: absolute;
+    font-size: 40px;
+    padding-left: 360px;
+}
+.MinPAGE{
+    transform: rotate(90deg);
+    padding-top: 30px;
+}
+
+
+
+/*images*/
+
+.svg{
+    border: none;
+}
+
+
+
+.mani{ /* manticor */
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: center;
+    align-self: center;
+   
+
+    transform: rotate(180deg);
+}
+
+.merni{ /* mermaid */
+    grid-column: 3;
+    grid-row: 5;
+    justify-self: center;
+    align-self: center;
+    
+}
+
+.mandi{ /* mandrake */
+    grid-column: 1 / 3;
+    grid-row: 3;
+    justify-self: center;
+    align-self: center;
+    transform: rotate(90deg);
+    
+}
+
+.mini{ /* minotaur */
+    grid-column: 5;
+    grid-row: 3;
+    justify-self: center;
+    align-self: center;
+    transform: rotate(-90deg);
+}
+
+
+/*pages*/
+
+.back {
+    z-index: 0;
+}
+
+.front-cover,
+.back-cover{
+    background-color: rgb(115, 12, 12);
+    background: radial-gradient(circle, #7a0d0d, #510000);
+    border-left: 3px solid rgb(231, 165, 0);
+}
+
+.front-content,
+.back-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.back-content {
+    transform: rotateY(180deg)
+}
+
+/* Paper flip effect */
+.flipped .front,
+.flipped .back {
+    transform: rotateY(-180deg);
+}
+
+/* Controller Buttons */
+button {
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    margin: 10px;
+    transition: transform 0.5s; /*button moving when book opens*/
+}
+
+button:focus {
+    outline: none;
+}
+
+button:hover i {
+    color: #0059ff;
+}
+
+i {
+    font-size: 50px;
+    color: rgb(0, 0, 0);
+}
+
+/* Paper stack order */
+#p1 {
+    z-index: 3;
+}
+
+#p2 {
+    z-index: 2;
+}
+
+#p3 {
+    z-index: 1;
+}
+
+.link {
+    text-decoration: none;
+    color:#0059ff
+}
+.link:hover {
+    text-decoration: none;
+    color:#000d26
+}
+
+.linkCHAR{
+    text-decoration: none;
+    color: rgb(190, 0, 0); 
+}
+.linkCHAR:hover{
+    text-decoration: none;
+    color: #000d26;
+}
+
+.linkChara{ /* html page */
+    text-decoration: none;
+    color: #0059ff
+}
+
+.linkChara:hover{
+    color: #001337
+}
